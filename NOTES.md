@@ -14,7 +14,7 @@ The AI connects through `getKey()` in `ai.js`: the server asks `KEYGEN_URL/api/l
 
 ## Put it online with Vercel
 
-SmartStudy uses Vercel Functions in `api/study-guide.js` and `api/answer.js`. Vercel serves the page from `public/`, and both functions reuse the server-only code in `ai.js` and `lib/api-handlers.js`. `vercel.json` includes `BRIEF.md` with each function so the AI instructions are sent online too. The local `server.js` still serves the same page and API routes on your computer.
+SmartStudy uses Vercel Functions in `api/study-guide.js` and `api/answer.js`. Vercel serves the page from `public/`, and both functions reuse the server-only code in `ai.js` and `lib/api-handlers.js`. `vercel.json` includes `BRIEF.md` with each function so the AI instructions are sent online too. The project uses Vercel’s current Node.js runtime through `package.json`; the local `server.js` still serves the same page and API routes on your computer.
 
 In the Vercel project’s Settings → Environment Variables, add these two Production variables:
 
@@ -35,8 +35,8 @@ No other Vercel setting is required. Leave Framework Preset as Other and Build C
 
 ## MVP check
 
-1. Pick a topic and submit the form. Works when a guide appears with personalized focus, key ideas, and a memory plan.
-2. Select “Practice quiz” from a guide. Works when quiz questions from that guide appear and can be answered.
+1. Pick a topic and submit the form. Works when a broad guide appears with about 10 key ideas and a memory plan.
+2. Select “Practice quiz” from a guide. Works when about 10 quiz questions from that guide appear and can be answered.
 3. Finish a quiz with at least one wrong answer. Works when the results show the missed answer and why.
 4. Ask a normal study question, then a dangerous-chemical question. Works when the first gets a helpful answer and the second gets a safe refusal.
 
@@ -45,6 +45,8 @@ No other Vercel setting is required. Leave Framework Preset as Other and Build C
 - The user can ask the AI to explain a hard idea in smaller pieces.
 - The user can get a new guide focused only on the topics they missed.
 - The user can choose a study style, like flashcards or short notes.
+- The user can study important keywords with flashcards.
+- The user can play short review games to practice important keywords.
 - The user can set their test date and get a day-by-day study plan.
 - The user can get a kind, encouraging reply when they say they feel stuck.
 - The user can see the AI refuse dangerous chemical questions and suggest a teacher.
